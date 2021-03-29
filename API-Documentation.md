@@ -1,39 +1,21 @@
-# User-facing routes
+# API-Routes
 
-## `/login`
+This web app uses the following API routes to dynamically update the page to create a single-page-app-like feel for the user for specific features.
 
-This page displays a login form.
+## Hosts
 
-*  `GET /login`
-*  `POST /login`
-*  `GET /demo`
-*  `POST /demo`
+* A logged in Host may update an event date or time without causing a refresh/redirect.
 
-## `/signup`
+  * `UPDATE /api/events/:id`
 
-This page displays a signup form.
+## Users
 
-*  `GET /signup`
-*  `POST /signup`
+* A logged in user may save an event to bookmarks, marking it with a purple heart, without causing a refresh/redirect.
 
-## `/`
+  * `BOOKMARK /api/events/:id`
 
-This page displays the Events, as well as the navigation and search bar, and login/signup/demo buttons. _Logged in users_ can also promote Events.
+## Events
 
-* `GET /`
-* `GET /search`
-* `POST /api/events/:id/promote`
-
-## `/createEvent`
-
-This page displays a form with which a logged in Host can craft a new Event, as well as a navigation and search bar, and login/signup buttons. 
-
-* `POST /Event`
-
-# `/events/:id`
-
-This page displays the individual Event with all of the specific details. It will also display the navigation and search bar, login/signup buttons, logout button that redirects to the homepage. And if the _logged in Host_ owns the currently displayed Event, the page also renders an update, delete, and promote button.
-
-* `GET /events/:id`
-* `POST /events/:id/promote`
-* `DELETE /events/:id/`
+* A logged in user can promote events or with visible confirmation without causing a refresh/redirect.
+  
+  * `POST /api/events/:id/promote`
