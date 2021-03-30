@@ -41,4 +41,17 @@
 
 * `eventId` references `events` table
 
+## `promotes`
+
+| column name   | data type | details               |
+|---------------|-----------|-----------------------|
+| id            | integer   | not null, primary key |
+| userId        | integer   | not null, foreign key |
+| eventId       | integer   | not null, foreign key |
+
+* `userId` references `users` table
+* `eventId` references `events` table
+
+
+
 
